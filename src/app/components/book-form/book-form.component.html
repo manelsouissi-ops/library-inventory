@@ -1,0 +1,106 @@
+<div class="form-overlay" (click)="onCancel()"></div>
+
+<div class="form-modal">
+  <div class="form-header">
+    <div class="form-header-icon">{{ editBook() ? '✏️' : '➕' }}</div>
+    <h2>{{ editBook() ? 'Modifier le livre' : 'Ajouter un livre' }}</h2>
+    <button class="btn-close" (click)="onCancel()">✕</button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body" novalidate>
+
+    <!-- Titre -->
+    <div class="field-group">
+      <label class="field-label">Titre <span class="required">*</span></label>
+      <input
+        formControlName="titre"
+        class="field-input"
+        [class.error]="f['titre'].invalid && f['titre'].touched"
+        placeholder="Ex: Le Petit Prince"
+        type="text"
+      />
+      @if (f['titre'].invalid && f['titre'].touched) {
+        <span class="field-error">Le titre est obligatoire (min. 2 caractères)</span>
+      }
+    </div>
+
+    <!-- Auteur -->
+    <div class="field-group">
+      <label class="field-label">Auteur <span class="required">*</span></label>
+      <input
+        formControlName="auteur"
+        class="field-input"
+        [class.error]="f['auteur'].invalid && f['auteur'].touched"
+        placeholder="Ex: Antoine de Saint-Exupéry"
+        type="text"
+      />
+      @if (f['auteur'].invalid && f['auteur'].touched) {
+        <span class="field-error">L'auteur est obligatoire (min. 2 caractères)</span>
+      }
+    </div>
+
+    <!-- ISBN -->
+    <div class="field-group">
+      <label class="field-label">ISBN <span class="required">*</span></label>
+      <input
+        formControlName="isbn"
+        class="field-input"
+        [class.error]="f['isbn'].invalid && f['isbn'].touched"
+        placeholder="Ex: 978-2-07-040850-4"
+        type="text"
+      />
+      @if (f['isbn'].invalid && f['isbn'].touched) {
+        <span class="field-error">ISBN invalide (10 à 17 chiffres)</span>
+      }
+    </div>
+
+    <!-- État + Statut côte à côte -->
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">État <span class="required">*</span></label>
+        <select formControlName="etat" class="field-input field-select">
+          <option value="neuf">✨ Neuf</option>
+          <option value="bon">👍 Bon</option>
+          <option value="usé">📖 Usé</option>
+          <option value="très usé">📕 Très usé</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Statut <span class="required">*</span></label>
+        <select formControlName="statut" class="field-input field-select">
+          <option value="disponible">✅ Disponible</option>
+          <option value="prêté">📤 Prêté</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Champ possesseur (affiché si prêté) -->
+    @if (showPretField()) {
+      <div class="field-group field-animate">
+        <label class="field-label">Prêté à <span class="required">*</span></label>
+        <input
+          formControlName="possesseurActuel"
+          class="field-input"
+          placeholder="Nom de l'emprunteur"
+          type="text"
+        />
+      </div>
+    }
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">
+        Annuler
+      </button>
+      <button type="submit" class="btn btn-submit" [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <span class="spinner"></span> Enregistrement…
+        } @else {
+          {{ editBook() ? '💾 Modifier' : '➕ Ajouter' }}
+        }
+      </button>
+    </div>
+
+  </form>
+</div>

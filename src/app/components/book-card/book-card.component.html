@@ -1,0 +1,66 @@
+<div class="card" [class.card--prete]="book().statut === 'prêté'" [class.card--favori]="book().favori">
+
+  <!-- Bandeau favori -->
+  @if (book().favori) {
+    <div class="favori-ribbon">⭐ Favori</div>
+  }
+
+  <!-- En-tête carte -->
+  <div class="card-header">
+    <div class="book-icon">📖</div>
+    <div class="book-meta">
+      <h3 class="book-titre">{{ book().titre }}</h3>
+      <p class="book-auteur">{{ book().auteur }}</p>
+    </div>
+    <button class="btn-favori" (click)="toggleFavori()" [class.active]="book().favori" title="Favori">
+      {{ book().favori ? '⭐' : '☆' }}
+    </button>
+  </div>
+
+  <!-- ISBN + État -->
+  <div class="card-details">
+    <span class="detail-isbn">📌 {{ book().isbn }}</span>
+    <span class="badge" [class]="etatClass(book().etat)">{{ etatLabel(book().etat) }}</span>
+  </div>
+
+  <!-- Statut prêt -->
+  <div class="card-statut" [class.statut--prete]="book().statut === 'prêté'">
+    @if (book().statut === 'prêté') {
+      <span>📤 Prêté à <strong>{{ book().possesseurActuel }}</strong></span>
+    } @else {
+      <span>✅ Disponible</span>
+    }
+  </div>
+
+  <!-- Champ nom emprunteur -->
+  @if (showPretInput()) {
+    <div class="pret-input-row">
+      <input
+        class="pret-input"
+        [(ngModel)]="pretNom"
+        placeholder="Nom de l'emprunteur"
+        (keyup.enter)="confirmerPret()"
+      />
+      <button class="btn-pret-ok" (click)="confirmerPret()">✓</button>
+    </div>
+  }
+
+  <!-- Actions -->
+  <div class="card-actions">
+    <button class="btn-action btn-pret"
+      (click)="togglePret()"
+      [disabled]="isLoading()"
+      [title]="book().statut === 'prêté' ? 'Marquer retourné' : 'Marquer prêté'">
+      {{ book().statut === 'prêté' ? '↩ Retour' : '📤 Prêter' }}
+    </button>
+
+    <button class="btn-action btn-edit" (click)="onEdit.emit(book())" title="Modifier">
+      ✏️ Éditer
+    </button>
+
+    <button class="btn-action btn-delete" (click)="onDelete.emit(book())" title="Supprimer">
+      🗑️
+    </button>
+  </div>
+
+</div>

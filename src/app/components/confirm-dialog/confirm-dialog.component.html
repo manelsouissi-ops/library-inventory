@@ -1,0 +1,10 @@
+<div class="dialog-overlay" (click)="cancelled.emit()"></div>
+<div class="dialog-box">
+  <div class="dialog-icon">🗑️</div>
+  <h3 class="dialog-titre">{{ titre() }}</h3>
+  <p class="dialog-msg">{{ message() }}</p>
+  <div class="dialog-actions">
+    <button class="btn btn-cancel" (click)="cancelled.emit()">Annuler</button>
+    <button class="btn btn-confirm" (click)="confirmed.emit()">Supprimer</button>
+  </div>
+</div>

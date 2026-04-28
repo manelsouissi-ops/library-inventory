@@ -1,0 +1,79 @@
+<div class="list-container">
+
+  <!-- Barre de contrôle -->
+  <div class="controls-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Rechercher titre, auteur, ISBN…"
+        [value]="bookService.searchTerm()"
+        (input)="setSearch($any($event.target).value)"
+      />
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn" [class.active]="bookService.filterStatus() === 'tous'"        (click)="setFilter('tous')">Tous</button>
+      <button class="filter-btn" [class.active]="bookService.filterStatus() === 'disponible'"  (click)="setFilter('disponible')">✅ Disponibles</button>
+      <button class="filter-btn" [class.active]="bookService.filterStatus() === 'prêté'"       (click)="setFilter('prêté')">📤 Prêtés</button>
+      <button class="filter-btn filter-star" [class.active]="bookService.filterFavori()"       (click)="toggleFilterFavori()">⭐ Favoris</button>
+    </div>
+
+    <button class="btn-add" (click)="openAdd()">
+      <span>＋</span> Ajouter un livre
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (bookService.isLoading()) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Chargement de la bibliothèque…</p>
+    </div>
+  }
+
+  <!-- Grille livres -->
+  @if (!bookService.isLoading()) {
+    @if (bookService.filteredBooks().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📚</div>
+        <h3>Aucun livre trouvé</h3>
+        <p>{{ bookService.books().length === 0 ? 'Commencez par ajouter votre premier livre !' : 'Essayez de modifier vos filtres.' }}</p>
+        @if (bookService.books().length === 0) {
+          <button class="btn-add" (click)="openAdd()">➕ Ajouter mon premier livre</button>
+        }
+      </div>
+    } @else {
+      <p class="result-count">{{ bookService.filteredBooks().length }} livre(s) affiché(s)</p>
+      <div class="books-grid">
+        @for (book of bookService.filteredBooks(); track book.id) {
+          <app-book-card
+            [book]="book"
+            (onEdit)="openEdit($event)"
+            (onDelete)="askDelete($event)"
+          />
+        }
+      </div>
+    }
+  }
+
+</div>
+
+<!-- Modale Formulaire -->
+@if (showForm()) {
+  <app-book-form
+    [editBook]="editingBook()"
+    (saved)="closeForm()"
+    (cancelled)="closeForm()"
+  />
+}
+
+<!-- Modale Suppression -->
+@if (deletingBook()) {
+  <app-confirm-dialog
+    [message]="'Supprimer « ' + deletingBook()!.titre + ' » ? Cette action est irréversible.'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="deletingBook.set(null)"
+  />
+}

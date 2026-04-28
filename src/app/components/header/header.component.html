@@ -1,0 +1,28 @@
+<header class="header">
+  <div class="header-brand">
+    <div class="header-icon">📚</div>
+    <div>
+      <h1 class="header-title">Bibliothèque</h1>
+      <p class="header-sub">Inventaire Personnel</p>
+    </div>
+  </div>
+
+  <div class="header-stats">
+    <div class="stat-chip">
+      <span class="stat-number">{{ bookService.stats().total }}</span>
+      <span class="stat-label">Livres</span>
+    </div>
+    <div class="stat-chip stat-chip--green">
+      <span class="stat-number">{{ bookService.stats().disponibles }}</span>
+      <span class="stat-label">Disponibles</span>
+    </div>
+    <div class="stat-chip stat-chip--orange">
+      <span class="stat-number">{{ bookService.stats().pretes }}</span>
+      <span class="stat-label">Prêtés</span>
+    </div>
+    <div class="stat-chip stat-chip--gold">
+      <span class="stat-number">{{ bookService.stats().favoris }}</span>
+      <span class="stat-label">Favoris</span>
+    </div>
+  </div>
+</header>
